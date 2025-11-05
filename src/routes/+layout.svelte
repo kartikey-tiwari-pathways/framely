@@ -21,7 +21,7 @@
 <div class="w-full h-full">
 	<Navbar />
 	<Topbar />
-	<div class="w-5/6 absolute top-1/16 right-0 bg-white text-black">
+	<div class="w-5/6 h-15/16 absolute top-1/16 right-0 bg-white text-black">
 		{@render children()}
 	</div>
 </div>
