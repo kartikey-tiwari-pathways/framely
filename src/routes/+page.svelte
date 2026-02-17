@@ -1,6 +1,37 @@
 <script>
-    import PostThumbnail from "$lib/components/PostThumbnail.svelte";
+  import Navbar from "$lib/components/Navbar.svelte"
+  import Home from "./home/+page.svelte"
+  import Discover from "./discover/+page.svelte"
+  import Create from "./create/+page.svelte"
+
+  let page = "home"
+
+  const pages = {
+    home: Home,
+    discover: Discover,
+    create: Create
+  }
 </script>
-<div class="flex flex-col justify-start items-center w-full h-full p-4 gap-2">
-    <PostThumbnail post_id="[id]" />
-</div>
+
+<main>
+  <Navbar bind:page />
+
+  <div class="content">
+    <svelte:component this={pages[page]} />
+  </div>
+</main>
+
+<style>
+  main {
+    font-family: system-ui, sans-serif;
+    background: #0b0d12;
+    min-height: 100vh;
+    color: white;
+  }
+
+  .content {
+    padding: 2rem;
+    max-width: 1100px;
+    margin: auto;
+  }
+</style>
